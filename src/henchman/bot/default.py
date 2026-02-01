@@ -1,4 +1,3 @@
-import logging
 from typing import Type
 
 import asqlite
@@ -6,29 +5,27 @@ import twitchio
 from twitchio import eventsub
 from twitchio.ext import commands
 
+from henchman.entrypoints import ContextObject
+
 
 class SimpleBot(commands.AutoBot):
     def __init__(
         self,
         *,
-        logger: logging.Logger,
+        ctx_obj: ContextObject,
         token_database: asqlite.Pool,
         subs: list[eventsub.SubscriptionPayload],
         components: set[Type[commands.Component]] | None = None,
-        client_id: str,
-        client_secret: str,
-        bot_id: str,
-        owner_id: str,
     ) -> None:
-        self.logger = logger
+        self.logger = ctx_obj.logger
         self.token_database = token_database
         self.components = components if components is not None else set()
 
         super().__init__(
-            client_id=client_id,
-            client_secret=client_secret,
-            bot_id=bot_id,
-            owner_id=owner_id,
+            client_id=ctx_obj.client_id,
+            client_secret=ctx_obj.client_secret,
+            bot_id=ctx_obj.bot_id,
+            owner_id=ctx_obj.owner_id,
             prefix="!",
             subscriptions=subs,
             force_subscribe=True,
