@@ -1,12 +1,12 @@
 [project]
 name = "henchman"
 version = "0.1.0"
-description = "Add your description here"
+description = "Just another twitch bot"
 readme = "README.md"
 authors = [
     { name = "LexCheshir", email = "simplgod@gmail.com" }
 ]
-requires-python = ">=3.13"
+requires-python = ">=3.12"
 dependencies = [
     "asqlite>=2.0.0",
     "dotenv>=0.9.9",

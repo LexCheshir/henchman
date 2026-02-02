@@ -11,11 +11,13 @@ async def setup_database(
     db: asqlite.Pool,
     bot_id: str,
 ) -> tuple[list[tuple[str, str]], list[eventsub.SubscriptionPayload]]:
-    # Create our token table, if it doesn't exist..
-    # You should add the created files to .gitignore or potentially store them somewhere safer
-    # This is just for example purposes...
-
-    query = """CREATE TABLE IF NOT EXISTS tokens(user_id TEXT PRIMARY KEY, token TEXT NOT NULL, refresh TEXT NOT NULL)"""
+    query = """
+    CREATE TABLE IF NOT EXISTS tokens(
+        user_id TEXT PRIMARY KEY,
+        token TEXT NOT NULL,
+        refresh TEXT NOT NULL
+    )
+    """
     async with db.acquire() as connection:
         await connection.execute(query)
 

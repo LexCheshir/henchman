@@ -6,14 +6,17 @@ _show_just:
   @just --list
 
 
-# Delete virtual environment
+# Delete tmp files (env, db, etc)
 [group('dev')]
 clear:
   rm -rf .venv
+  rm -f tokens.db
+  rm -f tokens.db-shm
+  rm -f tokens.db-wal
 
 # Sync virtual environment
 [group('dev')]
-sync: clear
+sync:
   uv sync
 
 # Show dependeny info
