@@ -25,11 +25,6 @@ clear:
 sync:
   uv sync
 
-# Show dependeny info
-[group('dev')]
-info:
-  uv tree
-
 # Run tests
 [group('dev')]
 test:
@@ -45,3 +40,14 @@ build:
 [group('deploy')]
 start:
   uv run bot
+
+
+# Show dependeny info
+[group('utils')]
+info:
+  uv tree
+
+# Get id for login from env variable
+[group('utils')]
+twitch_id:
+  uv run cred_bot
