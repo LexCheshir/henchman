@@ -12,17 +12,6 @@ class BasicComponent(commands.Component):
         self.bot = bot
         self.owner = bot.create_partialuser(user_id=bot.owner_id)
 
-    # An example of listening to an event
-    # We use a listener in our Component to display the messages received.
-    @commands.Component.listener()
-    async def event_message(self, payload: twitchio.ChatMessage) -> None:
-        print(f"[{payload.broadcaster.name}] - {payload.chatter.name}: {payload.text}")
-        # this thing is recursive as is
-        # await self.owner.send_message(
-        #     sender=self.bot.user,
-        #     message=f"Message from {payload.chatter.name}: {payload.text}",
-        # )
-
     # @commands.command()
     # async def test(self, ctx: commands.Context, id: str) -> None:
     #     await ctx.chatter.send_shoutout(to_broadcaster=id, moderator=id)

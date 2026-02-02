@@ -23,6 +23,7 @@ def main(ctx_obj: ContextObject) -> None:
                 subs=subs,
                 components={
                     BasicComponent,
+                    # ListenerComponent,
                 },
             ) as bot:
                 for pair in tokens:
