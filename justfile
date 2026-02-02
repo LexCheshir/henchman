@@ -6,6 +6,12 @@ _show_just:
   @just --list
 
 
+# Show help message (und build project just because)
+[group('UI')]
+help:
+  uv run help
+
+
 # Delete tmp files (env, db, etc)
 [group('dev')]
 clear:

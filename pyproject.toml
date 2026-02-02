@@ -23,6 +23,8 @@ dev = [
 
 [project.scripts]
 bot = "henchman:main"
+cred_bot = "henchman:credential_bot"
+help = "henchman:help"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
