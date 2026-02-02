@@ -40,7 +40,7 @@ clear:
 # Sync virtual environment
 [group('dev')]
 sync:
-  uv sync
+  uv sync --all-extras
 
 # Run tests
 [group('dev')]
@@ -51,9 +51,9 @@ test:
 # Build the project
 [group('deploy')]
 build:
-  uv build
+  uv build --all-extras
 
 # Start the project
 [group('deploy')]
 start:
-  uv run bot
+  uv run bot --all-extras
